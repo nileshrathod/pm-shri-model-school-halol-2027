@@ -1,0 +1,6 @@
+{
+  "name": "PM SHRI Model School, Halol",
+  "description": "Official bilingual portal for PM SHRI Model School, Halol (પીએમ શ્રી મોડેલ સ્કૂલ, હાલોલ) — Government Co-educational School, Standards 6 to 12, Gujarati Medium, UDISE 24170308307.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

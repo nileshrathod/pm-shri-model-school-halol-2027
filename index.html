@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-palette="xavier-navy" data-layout="standard">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PM SHRI Model School, Halol | પીએમ શ્રી મોડેલ સ્કૂલ, હાલોલ</title>
+    <meta
+      name="description"
+      content="Official bilingual website of PM SHRI Model School, Halol (At GIDC, Pratappura, Halol, Panchmahal, Gujarat 389350). Government co-educational school, Standards 6 to 12, Gujarati medium, UDISE 24170308307."
+    />
+    <meta property="og:title" content="PM SHRI Model School, Halol | પીએમ શ્રી મોડેલ સ્કૂલ, હાલોલ" />
+    <meta
+      property="og:description"
+      content="Government co-educational school under the PM SHRI initiative. Standards 6 to 12, Gujarati medium, affiliated with GSEB. UDISE 24170308307."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var storedTheme = localStorage.getItem('pmshri_halol_theme');
+          if (storedTheme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = params.get('lang');
+          var storedLang = urlLang === 'gu' || urlLang === 'en' ? urlLang : localStorage.getItem('pmshri_halol_lang');
+          if (storedLang === 'gu' || storedLang === 'en') {
+            root.setAttribute('lang', storedLang);
+          }
+
+          var storedLayout = localStorage.getItem('pmshri_halol_layout');
+          if (storedLayout === 'wide' || storedLayout === 'standard') {
+            root.setAttribute('data-layout', storedLayout);
+          }
+
+          var storedPalette = localStorage.getItem('pmshri_halol_palette');
+          if (storedPalette) {
+            root.setAttribute('data-palette', storedPalette);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+name = "pm-shri-model-school-halol"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pm-shri-model-school-halol-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# R2 Object Storage is strictly optional and intentionally disabled on the free tier.
+# Uncomment only if you create an R2 bucket later:
+# [[r2_buckets]]
+# binding = "MEDIA_BUCKET"
+# bucket_name = "pm-shri-model-school-halol-media"

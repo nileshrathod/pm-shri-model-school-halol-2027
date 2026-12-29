@@ -1,0 +1,166 @@
+# Master Prompt — Complete Bilingual Production School Website & Admin CMS (Cloudflare Pages + D1)
+
+Build a complete, production-ready, bilingual school website and role-based Administration CMS modeled on an editorial, high-contrast academic design system and backed by Cloudflare Pages Functions + Cloudflare D1 (with local Express dev parity for previewing).
+
+---
+
+## 1. NEW SCHOOL INFORMATION (Fill in before sending)
+
+- **School Full Name (English):** [e.g., St. Mary's High School, Vadodara]
+- **School Full Name (Second Language):** [e.g., સેન્ટ મેરીઝ હાઈસ્કૂલ, વડોદરા]
+- **School Short Name (English / Second Language):** [e.g., St. Mary's High School / સેન્ટ મેરીઝ હાઈસ્કૂલ]
+- **Second Language:** [e.g., Gujarati (gu) — or Hindi (hi) / Marathi (mr) / etc.]
+- **Tagline / Motto:** [Optional — or extract from the school's existing website/social media]
+- **Address & Location:** [Full campus address, city, state, PIN code]
+- **Exact Google Maps URL & Coordinates:** [Paste Google Maps share link + lat/lng if available]
+- **School Registration / UDISE Code & Established Year:** [e.g., UDISE code, established year, Education Board e.g. GSEB/CBSE/ICSE, medium of instruction]
+- **Existing Website / Social Media / YouTube Channel URLs:** [Paste existing website, YouTube channel, Facebook/Instagram links so verified school info, public photos, and real YouTube videos can be used]
+- **School Logo / Crest:** [Attach image or provide URL — use for header, hero, footer, and square browser favicon]
+- **Default Color Palette:** [Pick one from the 12 palettes below, or match the school's uniform/crest colors]
+- **Cloudflare Deployment Info (Optional — leave blank if setting up later):**
+  - Cloudflare Pages Project Name: [project-name]
+  - Cloudflare D1 Database Name & ID: [db-name / db-id]
+  - Production Domain / Subdomain: [e.g., https://newschool.yourdomain.com/]
+
+> **Content Authenticity Rule:** Use only verified facts, addresses, links, and media from the information/links provided above. Never invent fake staff names, fake phone numbers, fake board pass percentages, or fake YouTube video IDs. If an official detail (like phone number, leadership message, or board result row) is not yet provided, mark it honestly as pending confirmation by the school office—without any temporary developer/demo/test-mode banners.
+
+---
+
+## 2. VISUAL DESIGN SYSTEM, TYPOGRAPHY, FAVICON & LAYOUT
+
+- **Aesthetic Direction:** Warm, refined editorial academic design (zero neon gradients, zero AI-slop cards, zero pill-clutter). Warm ivory canvas, subtle archival surfaces, elevated crisp cards, hairline borders, and strong WCAG AA contrast in both Light and Dark modes.
+- **Typography (Google Fonts in `index.html` + Tailwind v4 `@theme` in `src/index.css`):**
+  - Display / Headings (`--font-serif`): `"Fraunces"`, paired with the regional script font (e.g., `"Noto Sans Gujarati"`), Georgia, serif.
+  - Body / UI (`--font-sans`): `"Plus Jakarta Sans"`, paired with the regional script font, system-ui, sans-serif.
+  - Monospace (`--font-mono`): `"IBM Plex Mono"` with `.tabular-nums` for dates, codes, coordinates, and result numbers.
+  - Apply relaxed line-height (`1.75`) and `letter-spacing: 0` when the regional language (`html[lang="gu"]` or chosen language) is active.
+- **12 Built-in Light & Dark Color Palettes (`src/lib/palettes.ts` + CSS `[data-palette="..."]` variables in `src/index.css`):**
+  1. Royal Navy & Gold (`xavier-navy`)
+  2. Heritage Maroon & Brass (`heritage-maroon`)
+  3. Emerald Campus & Ochre (`emerald-crest`)
+  4. Sandstone & Indigo (`saffron-sandstone`)
+  5. Sapphire Uniform Blue (`sapphire-sky`)
+  6. Botanical Teal & Bronze (`teal-botanical`)
+  7. Academic Plum & Gold (`plum-academic`)
+  8. Modern Charcoal & Cobalt (`charcoal-slate`)
+  9. Courtyard Olive & Rust (`olive-courtyard`)
+  10. Burgundy Rose & Slate (`burgundy-rose`)
+  11. Ocean Indigo & Copper (`ocean-indigo`)
+  12. Warm Espresso & Amber (`warm-espresso`)
+  - Every palette defines full Light and Dark CSS variables (`--sx-canvas`, `--sx-surface`, `--sx-surface-elevated`, `--sx-ink`, `--sx-ink-muted`, `--sx-ink-subtle`, `--sx-line`, `--sx-line-strong`, `--sx-accent`, `--sx-accent-hover`, `--sx-accent-contrast`, `--sx-accent-soft`, `--sx-heritage`, `--sx-heritage-soft`).
+  - Include a flash-free inline bootstrap script in `index.html` to apply stored theme and language before first paint.
+- **Desktop Layout Width Toggle:** Include a **Standard / Wide** toggle button in the desktop header (`data-layout="standard"` centered `max-w-6xl` vs `data-layout="wide"` expanding to `min(96vw, 1760px)`), persisted in `localStorage`.
+- **School Crest & Browser Favicon:**
+  - Display the school's crest in the header, hero, and footer (with a clean SVG shield fallback if an image fails to load).
+  - Generate crisp square PNG favicons from the school crest (`public/favicon.png` 64×64 and `public/apple-touch-icon.png` 180×180) and wire `<link rel="icon">`, `<link rel="shortcut icon">`, and `<link rel="apple-touch-icon">` in `index.html`.
+- **Header & Footer Navigation Structure (`src/components/Layout.tsx`):**
+  - Sticky single-row 3-zone header: (1) Crest + School Short Name, (2) 5 primary desktop links (`About`, `Events`, `Gallery`, `Staff`, `Contact`), (3) Bilingual switcher (`English` / Regional Language), Desktop `Standard / Wide` toggle, `Light / Dark` toggle, and mobile drawer toggle.
+  - Quiet desktop secondary sub-bar: `Notices · Calendar · Videos · Board Results · Forms` on the left, School UDISE / Registration Code on the right.
+  - **Important Header Security/UX Rule:** Do **NOT** place the **Administrator Portal** link in the top header bar or mobile menu drawer—keep **Administrator Portal** only in the bottom footer so students are not drawn to it at the top.
+  - Institutional 3-column footer with crest, address, coordinates, full navigation links, school resources, YouTube channel link, **Administrator Portal** link, student safeguarding note, language switch, and Google Maps link.
+
+---
+
+## 3. BILINGUAL ARCHITECTURE (English + Regional Language)
+
+- Complete translation files (`src/i18n/en.json` and `src/i18n/<lang>.json`) plus `LanguageContext` supporting instant language switching, `?lang=` URL param support, `document.documentElement.lang`, and `resolveBilingual` helper with clean fallback when secondary language content is empty.
+- Every database-managed entity (settings, notices, events, albums, photos, videos, forms, staff, marquee bar, landing popup) stores bilingual `{ en, <lang> }` fields.
+
+---
+
+## 4. PUBLIC WEBSITE PAGES & INTERACTIVE FEATURES
+
+Build all 15 public routes with React Router (`BrowserRouter` honoring `import.meta.env.BASE_URL` for both custom subdomains and GitHub Pages subpaths):
+
+1. **Home Page (`/`):**
+   - **Header Scrolling Marquee Bar (`AnnouncementTicker.tsx`):** Full-width, mobile-safe (`overflow-x-clip`), smooth single-line horizontal CSS marquee directly below the header (no "Latest News" prefix text), pause-on-hover/focus, customizable background color, font color, font size, scroll speed, and optional click link. **Must wait for live D1 settings (`loading === false`) before rendering so a disabled marquee bar never flashes on load.**
+   - **Landing Page Welcome Modal Pop-Up (`WelcomePopupModal.tsx`):** Appears automatically once per browser session (`sessionStorage`) on non-admin routes when enabled. Supports **Image Banner Mode** (default) and **Document Notice Mode (PDF / Word)**, bilingual title & message, optional attached PDF/Word download box (opens in new tab), optional CTA button link, Escape/backdrop dismiss. **Must wait for live D1 settings (`loading === false`) before opening so a disabled popup never flashes even in Incognito mode.**
+   - Editorial hero with school crest, title, tagline, campus photograph, primary CTAs (`Explore Events & Calendar`, `Browse Photo Archive`), 4 audience cards (Parents, Students, Alumni, Visitors), Important Notices preview, Upcoming & Recent Events preview, Photo Archive preview, Forms summary card, YouTube Channels & Videos preview (with valid working video & channel links), Leadership Message, Heritage summary, Staff directory card, and Campus Location card with Google Maps link.
+2. **About Page (`/about`):** School overview, heritage timeline, mission & vision, board/UDISE metadata, and approved Principal/Management message.
+3. **Events & Event Detail (`/events`, `/events/:eventId`):** Filterable event listings including **Holidays** and **Multi-Day Vacations** (e.g., Diwali Vacation, Christmas Vacation, Summer Vacation) with `startDate`–`endDate` ranges and school day status badges (`School Open`, `School Closed`, `Half Day`), plus detailed event pages linked to albums, videos, and calendar exports.
+4. **Interactive School & Holiday Calendar (`/calendar`):** Monthly calendar grid highlighting school events, holidays, and multi-day vacations with open/closed/half-day status. Every event includes **BOTH** an **Add to Google Calendar (Android & Web)** link and a **Download `.ics` (iOS / Apple / Outlook)** button.
+5. **Photo Gallery & Album Detail (`/gallery`, `/gallery/:albumId`):**
+   - Year filter, category filter, and **instant DataTables-style text search box** across album titles, descriptions, years, and captions.
+   - **Pagination bar (`PaginationBar.tsx`)** with configurable page sizes and an **"All"** option so 50+ albums remain clean and easy to browse.
+   - **Full-Screen Image Viewer (`FullscreenImageViewer.tsx`)** inside album pages with full-viewport display, Previous/Next arrows, keyboard shortcuts (`ArrowLeft`, `ArrowRight`, `Escape`), thumbnail strip, bilingual captions, and optional original download control.
+6. **Video Gallery (`/videos`):**
+   - YouTube-hosted videos, Shorts, and playlists (zero video hosting cost) with working embeds and external YouTube links.
+   - Same **category/channel/year filters**, **instant text search box**, and **Pagination bar with "All" option** as the photo gallery.
+7. **Board Results (`/results`):** Filterable by academic year, grade (Class 10 / Class 12), and stream (General / Science / Commerce / Arts) with KPI summary cards, pass percentage, distinction & first-class counts, and transparent verification status labels.
+8. **Downloadable Forms & PDFs (`/forms`):** Searchable, category-filtered catalog (Scholarship, Admission, Competition, Certificate, Examination, Sports, Alumni, General) supporting PDF and Word downloads.
+9. **Faculty & Staff Directory (`/staff`, `/staff/:staffId`):** Department filtering, approval-gated public profiles, verified qualifications, and individual profile detail pages.
+10. **Notices & Circulars (`/notices`):** Pinned notices, category filtering, automatic expiry-date hiding, and downloadable attachments.
+11. **Contact & Campus Location (`/contact`):** Exact Google Maps embed and direct Google Maps link using the school's real URL & coordinates, office contact info & hours, and a live **Contact Inquiry Form** submitting to `POST /api/contact` in D1.
+12. **404 Page (`*`):** Clean bilingual Not Found screen with Home link.
+
+---
+
+## 5. PRODUCTION ADMIN PORTAL (`/admin`) — 13 DEDICATED TABS
+
+Role-based access control (`super_admin`, `content_admin`, `editor`) with bilingual editing, live previews, confirmation modals before destructive deletes, and instant live site refresh after every save:
+
+1. **Overview:** Live record counts across all collections, pending media/staff approval alerts, quick summary.
+2. **Events:** Create, edit, publish/draft, and delete events, holidays, and multi-day vacations (including `schoolStatus`: `open` / `closed` / `half_day`).
+3. **Notices:** Create, edit, pin/unpin, set expiry dates, publish, and delete notices.
+4. **Albums & Media:** Create/edit/delete photo albums, add/manage photo assets, approve/reject editor uploads, optional R2 binary upload or static/URL paths.
+5. **YouTube Videos:** Add, edit (`PUT`), publish/draft, and delete YouTube videos, Shorts, and playlists with automatic YouTube URL/ID parser and live preview.
+6. **Board Results:** Create, edit, verify, and delete Class 10 & Class 12 board result records.
+7. **Forms & PDFs:** Create, publish/draft, and delete downloadable school forms (PDF/Word via static path, external URL, or optional R2 upload).
+8. **Staff:** Create, edit, approve/reject, verify qualifications, control public email visibility, and delete staff profiles.
+9. **Marquee Bar (Dedicated Tab):**
+   - Prominent **Enable / Disable Marquee Bar** toggle with live status badge (`Enabled on Home Page` / `Disabled`).
+   - Live scrolling marquee preview right inside the tab.
+   - Clean **single-line English & Second Language text** inputs.
+   - **8 ready-made high-contrast color presets** (Background + Font Color) PLUS custom Background Color (12 swatches + color picker + hex) and Font Color (8 swatches + color picker + hex).
+   - Font size `-` / `+` controls (`12px`–`24px`) and scroll speed selector (`Fast`, `Normal`, `Slow`).
+   - Optional click link with 1-click page shortcut buttons (`/forms`, `/notices`, `/events`, `/results`, `/gallery`, `/contact`).
+   - Independent **Save Marquee Bar** button (saves only `announcementTicker` without disturbing other settings).
+10. **Landing Popup (Dedicated Tab):**
+    - Prominent **Enable / Disable Landing Popup** toggle with live status badge (`Enabled on Home Page` / `Disabled`), **Preview Popup** button, and independent **Save Popup Settings** button.
+    - Layout mode selector: **Image Banner (Default)** vs **Document Notice (PDF / Word)**.
+    - Bilingual Heading and Message fields.
+    - **Banner Image config:** URL/path input, quick dropdown picker from existing Gallery Photos, live thumbnail preview with Clear button, and direct file upload (when R2 is configured).
+    - **Attached Document (PDF / Word) config:** URL/path input, file type selector (`PDF`, `Word`, `Other`), quick dropdown picker from existing **School Forms & PDFs**, bilingual document label, and direct file upload (when R2 is configured).
+    - **Action Button & Link config:** Bilingual button text, destination route/URL input, and 1-click quick destination shortcuts.
+11. **School Settings:**
+    - **12 Website Color Palettes** picker with visual swatches, live instant preview, and global save to D1.
+    - Official contact phone, email, and bilingual office hours.
+    - Google Maps URL & latitude/longitude configuration.
+    - Principal / Management Leadership Welcome Message & approval toggle.
+    - Quick shortcut cards linking to the dedicated **Marquee Bar** and **Landing Popup** tabs.
+12. **Roles & Audit:** Create and delete D1 admin accounts (`super_admin`, `content_admin`, `editor`) with PBKDF2-SHA256 hashing, plus complete chronological **Audit Log** of all admin mutations.
+13. **Inquiries (Full Interactive DataTable — `InquiriesDataTable.tsx`):**
+    - Summary counters (`Total`, `New`, `Reviewed`).
+    - **Instant text search** across sender name, email, phone, subject, message, date, and status.
+    - **Filters:** Status filter (`All`, `New`, `Reviewed`), **Date Range filter (`From Date` & `To Date`)**, and `Reset Filters` button.
+    - **Clickable column sorting** (Date default newest-first, Sender, Email, Subject, Status) with sort direction icons.
+    - **Pagination:** Rows-per-page selector (`10`, `25`, `50`, `100`, `All`), First/Prev/Page Numbers/Next/Last buttons, and `"Showing X–Y of Z (filtered from N total)"` counter.
+    - Row actions: **View full inquiry modal**, **Mark Reviewed / Mark New**, and **Delete** (with confirmation modal).
+    - **Export CSV:** Downloads filtered/sorted rows as `.csv` with UTF-8 BOM (for Excel regional script support) and CSV formula-injection protection.
+    - **Export PDF:** Uses `jspdf` + `jspdf-autotable` to immediately download a clean landscape A4 tabular PDF report with school header, active filter summary, wrapped message columns, and `Page X of Y` footers (no `window.open` popups).
+
+---
+
+## 6. BACKEND, CLOUDFLARE D1 DATABASE, SECURITY & DEPLOYMENT ARCHITECTURE
+
+- **Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, React Router v7, `lucide-react`, `jspdf`, `jspdf-autotable`.
+- **Cloudflare Pages Functions API (`/functions/api/[[route]].ts` + `/cloudflare/d1.ts` + `/cloudflare/auth.ts` + `/cloudflare/media.ts`):**
+  - 100% Cloudflare Workers runtime compatible (Web Crypto API only, zero Node.js built-ins).
+  - Local `server.ts` Express dev server mirrors the same `/api/*` contract for local previewing.
+- **Cloudflare D1 Schema & Auto-Initialization (`binding = "DB"`):**
+  - SQL migrations in `migrations/0001_initial_schema.sql` and `migrations/0002_production_indexes.sql` defining all **12 relational tables** (`school_settings`, `admin_users`, `events`, `albums`, `media_assets`, `videos`, `staff_profiles`, `notices`, `audit_logs`, `contact_submissions`, `board_results`, `school_forms`) and **12 performance indexes**.
+  - Idempotent, non-destructive `ensureD1Schema(env.DB)` (`CREATE TABLE IF NOT EXISTS` + `CREATE INDEX IF NOT EXISTS`) cached per isolate + one-time `ensureD1Seeded(env.DB)` (`INSERT OR IGNORE`), so deploying to a fresh 0-table D1 database initializes automatically without manual SQL and never drops or overwrites existing records.
+  - Atomic referential cleanup batches when deleting events, albums, or media assets.
+  - All API responses return `Cache-Control: no-store` so admin changes appear immediately on public pages.
+  - **R2 (`MEDIA_BUCKET`) is strictly optional:** Leave R2 commented out in `wrangler.toml` so builds and deployments succeed without an R2 bucket; store large static assets in `public/assets/` (never store binary files inside D1).
+- **Authentication & Security:**
+  - Web Crypto HMAC-SHA256 Bearer session tokens (held in React memory only—never `localStorage`/`sessionStorage`), PBKDF2-SHA256 password hashing (100,000 iterations + random salt), and optional Cloudflare Access RS256 JWT verification.
+  - Production auth fails closed unless `SESSION_SECRET` (16+ chars) and `ADMIN_SUPER_PASSWORD` (10+ chars) + `ADMIN_SUPER_EMAIL` (or Cloudflare Access) are configured as **encrypted Secrets** in Cloudflare Pages.
+  - Immediate revocation: every authenticated request for a D1 `admin_users` account re-verifies `is_active = 1` and current role directly against D1.
+  - Strict Same-Origin check on all mutating API methods (`POST`, `PUT`, `PATCH`, `DELETE`), rejecting cross-origin writes (`403`) and `OPTIONS` preflights (`405`) with zero wildcard CORS headers.
+  - Strictly parameterized SQL queries everywhere; sanitize all user inputs, URLs, and hex color codes; protect partial `PUT /api/admin/settings` updates so saving Marquee Bar or Landing Popup preserves all other settings intact.
+- **Deployment Readiness:**
+  - Clean `wrangler.toml` (`pages_build_output_dir = "dist"`, `[[d1_databases]]`, `migrations_dir = "migrations"`).
+  - Vite build plugin skips generating `dist/404.html` when `CF_PAGES=1` (native Cloudflare Pages 200-OK SPA routing) and generates `dist/404.html` + `dist/.nojekyll` for GitHub Pages compatibility.
+  - Zero temporary dev/demo/local-storage messages in the UI.
+  - Keep `package.json` and `bun.lock` synchronized (`bun install`) and verify `tsc --noEmit`, `CF_PAGES=1 bun run build`, and `npm run build` before finishing.

@@ -1,0 +1,543 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", "Noto Sans Gujarati", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-sx-canvas: var(--sx-canvas);
+  --color-sx-surface: var(--sx-surface);
+  --color-sx-surface-elevated: var(--sx-surface-elevated);
+  --color-sx-ink: var(--sx-ink);
+  --color-sx-ink-muted: var(--sx-ink-muted);
+  --color-sx-ink-subtle: var(--sx-ink-subtle);
+  --color-sx-line: var(--sx-line);
+  --color-sx-line-strong: var(--sx-line-strong);
+  --color-sx-accent: var(--sx-accent);
+  --color-sx-accent-hover: var(--sx-accent-hover);
+  --color-sx-accent-contrast: var(--sx-accent-contrast);
+  --color-sx-accent-soft: var(--sx-accent-soft);
+  --color-sx-heritage: var(--sx-heritage);
+  --color-sx-heritage-soft: var(--sx-heritage-soft);
+}
+
+/* ==========================================================================
+   12 Editorial Academic Palettes (Light & Dark Modes)
+   ========================================================================== */
+
+/* 1. Royal Navy & Gold (xavier-navy) — Default */
+:root,
+[data-palette="xavier-navy"] {
+  --sx-canvas: #faf8f4;
+  --sx-surface: #f2eee6;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #141c2b;
+  --sx-ink-muted: #465063;
+  --sx-ink-subtle: #667085;
+  --sx-line: #e2dcd0;
+  --sx-line-strong: #c8bfb0;
+  --sx-accent: #18345e;
+  --sx-accent-hover: #102544;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #e9eef6;
+  --sx-heritage: #9a6b1f;
+  --sx-heritage-soft: #f6eedc;
+}
+.dark[data-palette="xavier-navy"] {
+  --sx-canvas: #0f141e;
+  --sx-surface: #171f2e;
+  --sx-surface-elevated: #1e283a;
+  --sx-ink: #f3f1eb;
+  --sx-ink-muted: #b6c0d1;
+  --sx-ink-subtle: #8b97ad;
+  --sx-line: #2a364d;
+  --sx-line-strong: #3d4d6b;
+  --sx-accent: #82aef0;
+  --sx-accent-hover: #a1c3f6;
+  --sx-accent-contrast: #0c1728;
+  --sx-accent-soft: #1b2c47;
+  --sx-heritage: #e2b866;
+  --sx-heritage-soft: #2e2618;
+}
+
+/* 2. Heritage Maroon & Brass (heritage-maroon) */
+[data-palette="heritage-maroon"] {
+  --sx-canvas: #fbf8f5;
+  --sx-surface: #f3ece6;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #221619;
+  --sx-ink-muted: #58464a;
+  --sx-ink-subtle: #786469;
+  --sx-line: #e5d9d4;
+  --sx-line-strong: #ccb9b2;
+  --sx-accent: #731d2c;
+  --sx-accent-hover: #591420;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #f5e6e8;
+  --sx-heritage: #946822;
+  --sx-heritage-soft: #f5ecdc;
+}
+.dark[data-palette="heritage-maroon"] {
+  --sx-canvas: #161012;
+  --sx-surface: #21171a;
+  --sx-surface-elevated: #2b1e22;
+  --sx-ink: #f6f0ed;
+  --sx-ink-muted: #c9b7bc;
+  --sx-ink-subtle: #9e898f;
+  --sx-line: #3b2a30;
+  --sx-line-strong: #533b43;
+  --sx-accent: #eb8c9b;
+  --sx-accent-hover: #f3a9b5;
+  --sx-accent-contrast: #24090f;
+  --sx-accent-soft: #3a1d24;
+  --sx-heritage: #deb76e;
+  --sx-heritage-soft: #312718;
+}
+
+/* 3. Emerald Campus & Ochre (emerald-crest) */
+[data-palette="emerald-crest"] {
+  --sx-canvas: #f8f9f5;
+  --sx-surface: #eef2ea;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #13221b;
+  --sx-ink-muted: #42594e;
+  --sx-ink-subtle: #62786d;
+  --sx-line: #d9e1d5;
+  --sx-line-strong: #bbc8b5;
+  --sx-accent: #145338;
+  --sx-accent-hover: #0e3e29;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #e4f0ea;
+  --sx-heritage: #9e651e;
+  --sx-heritage-soft: #f7eddc;
+}
+.dark[data-palette="emerald-crest"] {
+  --sx-canvas: #0e1612;
+  --sx-surface: #15221c;
+  --sx-surface-elevated: #1c2d25;
+  --sx-ink: #eff5f0;
+  --sx-ink-muted: #b2c7bc;
+  --sx-ink-subtle: #839e90;
+  --sx-line: #283e33;
+  --sx-line-strong: #3b594a;
+  --sx-accent: #6cd0a4;
+  --sx-accent-hover: #90deb9;
+  --sx-accent-contrast: #072216;
+  --sx-accent-soft: #163326;
+  --sx-heritage: #e2b464;
+  --sx-heritage-soft: #2e2618;
+}
+
+/* 4. Sandstone & Indigo (saffron-sandstone) */
+[data-palette="saffron-sandstone"] {
+  --sx-canvas: #fbf8f2;
+  --sx-surface: #f3ece0;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #1d1b18;
+  --sx-ink-muted: #544e46;
+  --sx-ink-subtle: #746c62;
+  --sx-line: #e4d9c8;
+  --sx-line-strong: #c9baa3;
+  --sx-accent: #273770;
+  --sx-accent-hover: #1b2854;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #e8ecf7;
+  --sx-heritage: #b5531a;
+  --sx-heritage-soft: #f9ebe1;
+}
+.dark[data-palette="saffron-sandstone"] {
+  --sx-canvas: #141311;
+  --sx-surface: #1f1d19;
+  --sx-surface-elevated: #282520;
+  --sx-ink: #f6f2ea;
+  --sx-ink-muted: #c6beb2;
+  --sx-ink-subtle: #999083;
+  --sx-line: #38332c;
+  --sx-line-strong: #4e473d;
+  --sx-accent: #8fa6f5;
+  --sx-accent-hover: #adbff8;
+  --sx-accent-contrast: #101733;
+  --sx-accent-soft: #222b4a;
+  --sx-heritage: #ee975f;
+  --sx-heritage-soft: #352318;
+}
+
+/* 5. Sapphire Uniform Blue (sapphire-sky) */
+[data-palette="sapphire-sky"] {
+  --sx-canvas: #f7f9fc;
+  --sx-surface: #ecf1f7;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #111c2d;
+  --sx-ink-muted: #45566e;
+  --sx-ink-subtle: #647791;
+  --sx-line: #d6e0ec;
+  --sx-line-strong: #b6c6da;
+  --sx-accent: #134a8e;
+  --sx-accent-hover: #0d386d;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #e5effb;
+  --sx-heritage: #8f6820;
+  --sx-heritage-soft: #f6eedc;
+}
+.dark[data-palette="sapphire-sky"] {
+  --sx-canvas: #0d131d;
+  --sx-surface: #151e2d;
+  --sx-surface-elevated: #1c283b;
+  --sx-ink: #f0f4fa;
+  --sx-ink-muted: #b0bfd4;
+  --sx-ink-subtle: #8295b0;
+  --sx-line: #27374f;
+  --sx-line-strong: #394f70;
+  --sx-accent: #74b4ff;
+  --sx-accent-hover: #9bc9ff;
+  --sx-accent-contrast: #081c36;
+  --sx-accent-soft: #172e4c;
+  --sx-heritage: #e2bc6b;
+  --sx-heritage-soft: #2f2617;
+}
+
+/* 6. Botanical Teal & Bronze (teal-botanical) */
+[data-palette="teal-botanical"] {
+  --sx-canvas: #f7f9f8;
+  --sx-surface: #ebf1ef;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #122223;
+  --sx-ink-muted: #425a5b;
+  --sx-ink-subtle: #627b7c;
+  --sx-line: #d5e1df;
+  --sx-line-strong: #b5c9c6;
+  --sx-accent: #0f5c63;
+  --sx-accent-hover: #0a464b;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #e3f2f3;
+  --sx-heritage: #8f5c24;
+  --sx-heritage-soft: #f5eadc;
+}
+.dark[data-palette="teal-botanical"] {
+  --sx-canvas: #0d1617;
+  --sx-surface: #142224;
+  --sx-surface-elevated: #1b2d30;
+  --sx-ink: #eef5f5;
+  --sx-ink-muted: #afc6c7;
+  --sx-ink-subtle: #809d9f;
+  --sx-line: #263d40;
+  --sx-line-strong: #38585c;
+  --sx-accent: #68cfd8;
+  --sx-accent-hover: #8ee0e7;
+  --sx-accent-contrast: #072225;
+  --sx-accent-soft: #153336;
+  --sx-heritage: #dfa96a;
+  --sx-heritage-soft: #2e2418;
+}
+
+/* 7. Academic Plum & Gold (plum-academic) */
+[data-palette="plum-academic"] {
+  --sx-canvas: #faf8fb;
+  --sx-surface: #f1ecf4;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #201625;
+  --sx-ink-muted: #54465c;
+  --sx-ink-subtle: #73647c;
+  --sx-line: #e1d7e7;
+  --sx-line-strong: #c6b6d0;
+  --sx-accent: #55286f;
+  --sx-accent-hover: #401c55;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #f0e6f6;
+  --sx-heritage: #9a6c1e;
+  --sx-heritage-soft: #f7eedc;
+}
+.dark[data-palette="plum-academic"] {
+  --sx-canvas: #141018;
+  --sx-surface: #1e1724;
+  --sx-surface-elevated: #281f30;
+  --sx-ink: #f5f0f8;
+  --sx-ink-muted: #c4b6ce;
+  --sx-ink-subtle: #9786a3;
+  --sx-line: #382c42;
+  --sx-line-strong: #503e5e;
+  --sx-accent: #c997eb;
+  --sx-accent-hover: #dab5f2;
+  --sx-accent-contrast: #1e0b2b;
+  --sx-accent-soft: #311f3f;
+  --sx-heritage: #e2b866;
+  --sx-heritage-soft: #2f2617;
+}
+
+/* 8. Modern Charcoal & Cobalt (charcoal-slate) */
+[data-palette="charcoal-slate"] {
+  --sx-canvas: #f8f9fa;
+  --sx-surface: #eef0f3;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #16191f;
+  --sx-ink-muted: #4b525e;
+  --sx-ink-subtle: #6b7380;
+  --sx-line: #dce0e6;
+  --sx-line-strong: #bfc6d0;
+  --sx-accent: #1d4ed8;
+  --sx-accent-hover: #173da9;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #e8eefd;
+  --sx-heritage: #475569;
+  --sx-heritage-soft: #eaeff5;
+}
+.dark[data-palette="charcoal-slate"] {
+  --sx-canvas: #111317;
+  --sx-surface: #1a1d24;
+  --sx-surface-elevated: #222630;
+  --sx-ink: #f3f4f6;
+  --sx-ink-muted: #b5bcc8;
+  --sx-ink-subtle: #8891a0;
+  --sx-line: #2d323e;
+  --sx-line-strong: #42495a;
+  --sx-accent: #7da5ff;
+  --sx-accent-hover: #a1beff;
+  --sx-accent-contrast: #0b1838;
+  --sx-accent-soft: #1c2947;
+  --sx-heritage: #cbd5e1;
+  --sx-heritage-soft: #252b36;
+}
+
+/* 9. Courtyard Olive & Rust (olive-courtyard) */
+[data-palette="olive-courtyard"] {
+  --sx-canvas: #f9f8f3;
+  --sx-surface: #efede2;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #1e2117;
+  --sx-ink-muted: #505542;
+  --sx-ink-subtle: #6f755f;
+  --sx-line: #dfdccb;
+  --sx-line-strong: #c4bfa8;
+  --sx-accent: #445724;
+  --sx-accent-hover: #33421a;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #ecf0e4;
+  --sx-heritage: #9d4521;
+  --sx-heritage-soft: #f8e9e2;
+}
+.dark[data-palette="olive-courtyard"] {
+  --sx-canvas: #131510;
+  --sx-surface: #1d2017;
+  --sx-surface-elevated: #262a1f;
+  --sx-ink: #f3f2ea;
+  --sx-ink-muted: #bec2b0;
+  --sx-ink-subtle: #929782;
+  --sx-line: #34392b;
+  --sx-line-strong: #4b523e;
+  --sx-accent: #a6c76d;
+  --sx-accent-hover: #bdd88d;
+  --sx-accent-contrast: #172009;
+  --sx-accent-soft: #273118;
+  --sx-heritage: #e8916b;
+  --sx-heritage-soft: #352119;
+}
+
+/* 10. Burgundy Rose & Slate (burgundy-rose) */
+[data-palette="burgundy-rose"] {
+  --sx-canvas: #fbf8f8;
+  --sx-surface: #f4ecee;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #22161b;
+  --sx-ink-muted: #58464d;
+  --sx-ink-subtle: #78646c;
+  --sx-line: #e5d8dc;
+  --sx-line-strong: #cbb8be;
+  --sx-accent: #822243;
+  --sx-accent-hover: #641833;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #f7e6ec;
+  --sx-heritage: #475569;
+  --sx-heritage-soft: #eceff4;
+}
+.dark[data-palette="burgundy-rose"] {
+  --sx-canvas: #161013;
+  --sx-surface: #21181c;
+  --sx-surface-elevated: #2b1f25;
+  --sx-ink: #f7f0f2;
+  --sx-ink-muted: #cab7bf;
+  --sx-ink-subtle: #9f8a93;
+  --sx-line: #3d2b33;
+  --sx-line-strong: #553d48;
+  --sx-accent: #f08db0;
+  --sx-accent-hover: #f6acc6;
+  --sx-accent-contrast: #290915;
+  --sx-accent-soft: #3d1d29;
+  --sx-heritage: #c5d1e0;
+  --sx-heritage-soft: #252b34;
+}
+
+/* 11. Ocean Indigo & Copper (ocean-indigo) */
+[data-palette="ocean-indigo"] {
+  --sx-canvas: #f7f8fb;
+  --sx-surface: #eceff6;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #131929;
+  --sx-ink-muted: #465068;
+  --sx-ink-subtle: #66718a;
+  --sx-line: #d8dfec;
+  --sx-line-strong: #bac4d8;
+  --sx-accent: #243c7a;
+  --sx-accent-hover: #192c5c;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #e7ecf8;
+  --sx-heritage: #a35225;
+  --sx-heritage-soft: #f7eae2;
+}
+.dark[data-palette="ocean-indigo"] {
+  --sx-canvas: #0e121c;
+  --sx-surface: #161c2b;
+  --sx-surface-elevated: #1e263a;
+  --sx-ink: #f1f3f9;
+  --sx-ink-muted: #b3bcd2;
+  --sx-ink-subtle: #8591ad;
+  --sx-line: #29344d;
+  --sx-line-strong: #3c4b6e;
+  --sx-accent: #8ca8f7;
+  --sx-accent-hover: #aec3fa;
+  --sx-accent-contrast: #0d1633;
+  --sx-accent-soft: #1d2948;
+  --sx-heritage: #e99a6d;
+  --sx-heritage-soft: #342218;
+}
+
+/* 12. Warm Espresso & Amber (warm-espresso) */
+[data-palette="warm-espresso"] {
+  --sx-canvas: #faf7f2;
+  --sx-surface: #f1ebe0;
+  --sx-surface-elevated: #ffffff;
+  --sx-ink: #221a14;
+  --sx-ink-muted: #584b40;
+  --sx-ink-subtle: #78695c;
+  --sx-line: #e4d9ca;
+  --sx-line-strong: #c8b8a4;
+  --sx-accent: #5c371e;
+  --sx-accent-hover: #452815;
+  --sx-accent-contrast: #ffffff;
+  --sx-accent-soft: #f4eae2;
+  --sx-heritage: #a86b15;
+  --sx-heritage-soft: #f8eed9;
+}
+.dark[data-palette="warm-espresso"] {
+  --sx-canvas: #15110e;
+  --sx-surface: #201a15;
+  --sx-surface-elevated: #2a221c;
+  --sx-ink: #f6f1ea;
+  --sx-ink-muted: #c8bdb0;
+  --sx-ink-subtle: #9c8f80;
+  --sx-line: #3a3027;
+  --sx-line-strong: #524437;
+  --sx-accent: #e0a97d;
+  --sx-accent-hover: #ecc09e;
+  --sx-accent-contrast: #241307;
+  --sx-accent-soft: #38271b;
+  --sx-heritage: #e9ba65;
+  --sx-heritage-soft: #332714;
+}
+
+/* ==========================================================================
+   Base Typography, Layout Width & Accessibility
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--sx-canvas);
+    color: var(--sx-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--sx-canvas);
+    color: var(--sx-ink);
+    overflow-x: clip;
+  }
+
+  html[lang="gu"] body {
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  html[lang="gu"] h1,
+  html[lang="gu"] h2,
+  html[lang="gu"] h3,
+  html[lang="gu"] h4 {
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.006em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sx-accent);
+    outline-offset: 2px;
+  }
+}
+
+.sx-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 72rem;
+  transition: max-width 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .sx-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sx-container {
+    padding-inline: 2rem;
+  }
+}
+
+html[data-layout="wide"] .sx-container {
+  max-width: min(96vw, 1760px);
+}
+
+/* Smooth horizontal marquee animation */
+@keyframes sx-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sx-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-name: sx-marquee-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sx-marquee-wrapper:hover .sx-marquee-track,
+.sx-marquee-wrapper:focus-within .sx-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-marquee-track {
+    animation: none;
+    transform: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
