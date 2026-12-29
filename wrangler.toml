@@ -5,7 +5,7 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "pm-shri-model-school-halol-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "bc709719-752b-4132-91c8-68d77b249a0a"
 migrations_dir = "migrations"
 
 # R2 Object Storage is strictly optional and intentionally disabled on the free tier.
