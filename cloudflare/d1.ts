@@ -198,256 +198,412 @@ export async function ensureD1Schema(db: D1Database): Promise<void> {
   schemaInitialized = true;
 }
 
+export interface D1TableCounts {
+  school_settings: number;
+  events: number;
+  notices: number;
+  albums: number;
+  media_assets: number;
+  videos: number;
+  board_results: number;
+  school_forms: number;
+  staff_profiles: number;
+  contact_submissions: number;
+  admin_users: number;
+  audit_logs: number;
+}
+
+export const EXPECTED_SEED_COUNTS: Omit<D1TableCounts, 'contact_submissions' | 'admin_users' | 'audit_logs'> = {
+  school_settings: 1,
+  events: INITIAL_SCHOOL_DATA.events.length,
+  notices: INITIAL_SCHOOL_DATA.notices.length,
+  albums: INITIAL_SCHOOL_DATA.albums.length,
+  media_assets: INITIAL_SCHOOL_DATA.mediaAssets.length,
+  videos: INITIAL_SCHOOL_DATA.videos.length,
+  board_results: INITIAL_SCHOOL_DATA.boardResults.length,
+  school_forms: INITIAL_SCHOOL_DATA.forms.length,
+  staff_profiles: INITIAL_SCHOOL_DATA.staff.length,
+};
+
+export async function getD1TableCounts(db: D1Database): Promise<D1TableCounts> {
+  await ensureD1Schema(db);
+  const results = await db.batch<{ c: number }>([
+    db.prepare('SELECT COUNT(*) AS c FROM school_settings'),
+    db.prepare('SELECT COUNT(*) AS c FROM events'),
+    db.prepare('SELECT COUNT(*) AS c FROM notices'),
+    db.prepare('SELECT COUNT(*) AS c FROM albums'),
+    db.prepare('SELECT COUNT(*) AS c FROM media_assets'),
+    db.prepare('SELECT COUNT(*) AS c FROM videos'),
+    db.prepare('SELECT COUNT(*) AS c FROM board_results'),
+    db.prepare('SELECT COUNT(*) AS c FROM school_forms'),
+    db.prepare('SELECT COUNT(*) AS c FROM staff_profiles'),
+    db.prepare('SELECT COUNT(*) AS c FROM contact_submissions'),
+    db.prepare('SELECT COUNT(*) AS c FROM admin_users'),
+    db.prepare('SELECT COUNT(*) AS c FROM audit_logs'),
+  ]);
+  const countAt = (idx: number) => Number(results[idx]?.results?.[0]?.c ?? 0);
+  return {
+    school_settings: countAt(0),
+    events: countAt(1),
+    notices: countAt(2),
+    albums: countAt(3),
+    media_assets: countAt(4),
+    videos: countAt(5),
+    board_results: countAt(6),
+    school_forms: countAt(7),
+    staff_profiles: countAt(8),
+    contact_submissions: countAt(9),
+    admin_users: countAt(10),
+    audit_logs: countAt(11),
+  };
+}
+
+function buildSeedStatements(
+  db: D1Database,
+  nowIso: string,
+  includeTables?: Partial<Record<keyof typeof EXPECTED_SEED_COUNTS | 'audit_logs', boolean>>
+) {
+  const shouldInclude = (key: keyof typeof EXPECTED_SEED_COUNTS | 'audit_logs') =>
+    includeTables ? Boolean(includeTables[key]) : true;
+
+  const stmts = [];
+
+  if (shouldInclude('school_settings')) {
+    stmts.push(
+      db
+        .prepare('INSERT OR IGNORE INTO school_settings (id, settings_json, updated_at) VALUES (1, ?, ?)')
+        .bind(JSON.stringify(INITIAL_SCHOOL_DATA.settings), nowIso)
+    );
+  }
+
+  if (shouldInclude('events')) {
+    for (const ev of INITIAL_SCHOOL_DATA.events) {
+      stmts.push(
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO events
+             (id, title_en, title_gu, summary_en, summary_gu, description_en, description_gu, category, start_date, end_date, time_range, location_en, location_gu, school_status, published, linked_album_id, linked_video_id, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(
+            ev.id,
+            ev.title.en,
+            ev.title.gu,
+            ev.summary.en,
+            ev.summary.gu,
+            ev.description.en,
+            ev.description.gu,
+            ev.category,
+            ev.startDate,
+            ev.endDate,
+            ev.timeRange ?? null,
+            ev.location.en,
+            ev.location.gu,
+            ev.schoolStatus,
+            ev.published ? 1 : 0,
+            ev.linkedAlbumId ?? null,
+            ev.linkedVideoId ?? null,
+            ev.createdAt
+          )
+      );
+    }
+  }
+
+  if (shouldInclude('notices')) {
+    for (const n of INITIAL_SCHOOL_DATA.notices) {
+      stmts.push(
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO notices
+             (id, title_en, title_gu, body_en, body_gu, category, published_date, expiry_date, pinned, published, attachment_url, attachment_label_en, attachment_label_gu, reference_number)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(
+            n.id,
+            n.title.en,
+            n.title.gu,
+            n.body.en,
+            n.body.gu,
+            n.category,
+            n.publishedDate,
+            n.expiryDate ?? null,
+            n.pinned ? 1 : 0,
+            n.published ? 1 : 0,
+            n.attachmentUrl ?? null,
+            n.attachmentLabel?.en ?? null,
+            n.attachmentLabel?.gu ?? null,
+            n.referenceNumber ?? null
+          )
+      );
+    }
+  }
+
+  // Always seed albums before media_assets when either is included (FK integrity)
+  if (shouldInclude('albums') || shouldInclude('media_assets')) {
+    for (const a of INITIAL_SCHOOL_DATA.albums) {
+      stmts.push(
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO albums
+             (id, title_en, title_gu, description_en, description_gu, year, category, cover_image_url, cover_visual_theme, event_date, published)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(
+            a.id,
+            a.title.en,
+            a.title.gu,
+            a.description.en,
+            a.description.gu,
+            a.year,
+            a.category,
+            a.coverImageUrl,
+            a.coverVisualTheme ?? null,
+            a.eventDate,
+            a.published ? 1 : 0
+          )
+      );
+    }
+  }
+
+  if (shouldInclude('media_assets')) {
+    for (const m of INITIAL_SCHOOL_DATA.mediaAssets) {
+      stmts.push(
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO media_assets
+             (id, album_id, url, caption_en, caption_gu, photographer, date_taken, approved, downloadable, is_visual_card, visual_theme)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(
+            m.id,
+            m.albumId,
+            m.url,
+            m.caption.en,
+            m.caption.gu,
+            m.photographer ?? null,
+            m.dateTaken ?? null,
+            m.approved ? 1 : 0,
+            m.downloadable ? 1 : 0,
+            m.isVisualCard ? 1 : 0,
+            m.visualTheme ?? null
+          )
+      );
+    }
+  }
+
+  if (shouldInclude('videos')) {
+    for (const v of INITIAL_SCHOOL_DATA.videos) {
+      stmts.push(
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO videos
+             (id, title_en, title_gu, description_en, description_gu, youtube_url, youtube_id, video_type, category, channel_name, year, published_date, published)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(
+            v.id,
+            v.title.en,
+            v.title.gu,
+            v.description.en,
+            v.description.gu,
+            v.youtubeUrl,
+            v.youtubeId,
+            v.videoType,
+            v.category,
+            v.channelName,
+            v.year,
+            v.publishedDate,
+            v.published ? 1 : 0
+          )
+      );
+    }
+  }
+
+  if (shouldInclude('board_results')) {
+    for (const r of INITIAL_SCHOOL_DATA.boardResults) {
+      stmts.push(
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO board_results
+             (id, academic_year, grade, stream, appeared_count, passed_count, pass_percentage, distinction_count, first_class_count, verified, notes_en, notes_gu)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(
+            r.id,
+            r.academicYear,
+            r.grade,
+            r.stream,
+            r.appearedCount,
+            r.passedCount,
+            r.passPercentage,
+            r.distinctionCount,
+            r.firstClassCount,
+            r.verified ? 1 : 0,
+            r.notes.en,
+            r.notes.gu
+          )
+      );
+    }
+  }
+
+  if (shouldInclude('school_forms')) {
+    for (const f of INITIAL_SCHOOL_DATA.forms) {
+      stmts.push(
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO school_forms
+             (id, title_en, title_gu, description_en, description_gu, category, file_type, file_url, updated_date, published, academic_year)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(
+            f.id,
+            f.title.en,
+            f.title.gu,
+            f.description.en,
+            f.description.gu,
+            f.category,
+            f.fileType,
+            f.fileUrl,
+            f.updatedDate,
+            f.published ? 1 : 0,
+            f.academicYear
+          )
+      );
+    }
+  }
+
+  if (shouldInclude('staff_profiles')) {
+    for (const s of INITIAL_SCHOOL_DATA.staff) {
+      stmts.push(
+        db
+          .prepare(
+            `INSERT OR IGNORE INTO staff_profiles
+             (id, name_en, name_gu, designation_en, designation_gu, department_en, department_gu, qualifications_en, qualifications_gu, qualifications_verified, bio_en, bio_gu, email, show_email_publicly, joining_year, approved, avatar_initials)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(
+            s.id,
+            s.name.en,
+            s.name.gu,
+            s.designation.en,
+            s.designation.gu,
+            s.department.en,
+            s.department.gu,
+            s.qualifications.en,
+            s.qualifications.gu,
+            s.qualificationsVerified ? 1 : 0,
+            s.bio.en,
+            s.bio.gu,
+            s.email ?? null,
+            s.showEmailPublicly ? 1 : 0,
+            s.joiningYear ?? null,
+            s.approved ? 1 : 0,
+            s.avatarInitials
+          )
+      );
+    }
+  }
+
+  if (shouldInclude('audit_logs')) {
+    stmts.push(
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO audit_logs (id, timestamp, actor_email, actor_role, action, entity_type, summary)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`
+        )
+        .bind(
+          'aud_d1_init',
+          nowIso,
+          'system@pmshrihalol.edu.in',
+          'super_admin',
+          'INITIALIZE',
+          'school_settings',
+          'Auto-initialized Cloudflare D1 schema (12 tables, 12 indexes) and verified PM SHRI Model School, Halol records.'
+        )
+    );
+  }
+
+  return stmts;
+}
+
 export async function ensureD1Seeded(db: D1Database): Promise<void> {
   await ensureD1Schema(db);
   if (seededThisIsolate) return;
 
-  const existingSettings = await db
-    .prepare('SELECT id FROM school_settings WHERE id = 1')
-    .first<{ id: number }>();
+  // Check per-table counts so a partially initialized DB (e.g. settings present, content tables empty)
+  // still gets healed safely without overwriting populated tables or touching admin_users.
+  const counts = await getD1TableCounts(db);
+  const emptyTables: Partial<Record<keyof typeof EXPECTED_SEED_COUNTS | 'audit_logs', boolean>> = {
+    school_settings: counts.school_settings === 0,
+    events: counts.events === 0,
+    notices: counts.notices === 0,
+    albums: counts.albums === 0,
+    media_assets: counts.media_assets === 0,
+    videos: counts.videos === 0,
+    board_results: counts.board_results === 0,
+    school_forms: counts.school_forms === 0,
+    staff_profiles: counts.staff_profiles === 0,
+    audit_logs: counts.audit_logs === 0,
+  };
 
-  if (existingSettings) {
-    seededThisIsolate = true;
-    return;
+  const hasAnyEmpty = Object.values(emptyTables).some(Boolean);
+  if (hasAnyEmpty) {
+    const stmts = buildSeedStatements(db, new Date().toISOString(), emptyTables);
+    if (stmts.length > 0) {
+      await db.batch(stmts);
+    }
   }
 
-  const nowIso = new Date().toISOString();
-  const stmts = [
-    db
-      .prepare('INSERT OR IGNORE INTO school_settings (id, settings_json, updated_at) VALUES (1, ?, ?)')
-      .bind(JSON.stringify(INITIAL_SCHOOL_DATA.settings), nowIso),
-  ];
+  seededThisIsolate = true;
+}
 
-  for (const ev of INITIAL_SCHOOL_DATA.events) {
-    stmts.push(
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO events
-           (id, title_en, title_gu, summary_en, summary_gu, description_en, description_gu, category, start_date, end_date, time_range, location_en, location_gu, school_status, published, linked_album_id, linked_video_id, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(
-          ev.id,
-          ev.title.en,
-          ev.title.gu,
-          ev.summary.en,
-          ev.summary.gu,
-          ev.description.en,
-          ev.description.gu,
-          ev.category,
-          ev.startDate,
-          ev.endDate,
-          ev.timeRange ?? null,
-          ev.location.en,
-          ev.location.gu,
-          ev.schoolStatus,
-          ev.published ? 1 : 0,
-          ev.linkedAlbumId ?? null,
-          ev.linkedVideoId ?? null,
-          ev.createdAt
-        )
-    );
+/**
+ * Safely restores any missing verified seed records across the 9 school content/settings tables
+ * using INSERT OR IGNORE. Never creates duplicates, never overwrites existing valid records,
+ * and never modifies admin_users or contact_submissions.
+ */
+export async function reconcileD1SeedData(
+  db: D1Database,
+  actorEmail: string,
+  actorRole: AdminRole
+): Promise<{ before: D1TableCounts; after: D1TableCounts; restoredCounts: Record<string, number> }> {
+  const before = await getD1TableCounts(db);
+  const stmts = buildSeedStatements(db, new Date().toISOString(), {
+    school_settings: true,
+    events: true,
+    notices: true,
+    albums: true,
+    media_assets: true,
+    videos: true,
+    board_results: true,
+    school_forms: true,
+    staff_profiles: true,
+    audit_logs: before.audit_logs === 0,
+  });
+
+  if (stmts.length > 0) {
+    await db.batch(stmts);
   }
 
-  for (const n of INITIAL_SCHOOL_DATA.notices) {
-    stmts.push(
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO notices
-           (id, title_en, title_gu, body_en, body_gu, category, published_date, expiry_date, pinned, published, attachment_url, attachment_label_en, attachment_label_gu, reference_number)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(
-          n.id,
-          n.title.en,
-          n.title.gu,
-          n.body.en,
-          n.body.gu,
-          n.category,
-          n.publishedDate,
-          n.expiryDate ?? null,
-          n.pinned ? 1 : 0,
-          n.published ? 1 : 0,
-          n.attachmentUrl ?? null,
-          n.attachmentLabel?.en ?? null,
-          n.attachmentLabel?.gu ?? null,
-          n.referenceNumber ?? null
-        )
-    );
+  const after = await getD1TableCounts(db);
+  const restoredCounts: Record<string, number> = {};
+  let totalRestored = 0;
+  for (const key of Object.keys(EXPECTED_SEED_COUNTS) as Array<keyof typeof EXPECTED_SEED_COUNTS>) {
+    const delta = Math.max(0, after[key] - before[key]);
+    restoredCounts[key] = delta;
+    totalRestored += delta;
   }
 
-  for (const a of INITIAL_SCHOOL_DATA.albums) {
-    stmts.push(
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO albums
-           (id, title_en, title_gu, description_en, description_gu, year, category, cover_image_url, cover_visual_theme, event_date, published)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(
-          a.id,
-          a.title.en,
-          a.title.gu,
-          a.description.en,
-          a.description.gu,
-          a.year,
-          a.category,
-          a.coverImageUrl,
-          a.coverVisualTheme ?? null,
-          a.eventDate,
-          a.published ? 1 : 0
-        )
-    );
-  }
-
-  for (const m of INITIAL_SCHOOL_DATA.mediaAssets) {
-    stmts.push(
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO media_assets
-           (id, album_id, url, caption_en, caption_gu, photographer, date_taken, approved, downloadable, is_visual_card, visual_theme)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(
-          m.id,
-          m.albumId,
-          m.url,
-          m.caption.en,
-          m.caption.gu,
-          m.photographer ?? null,
-          m.dateTaken ?? null,
-          m.approved ? 1 : 0,
-          m.downloadable ? 1 : 0,
-          m.isVisualCard ? 1 : 0,
-          m.visualTheme ?? null
-        )
-    );
-  }
-
-  for (const v of INITIAL_SCHOOL_DATA.videos) {
-    stmts.push(
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO videos
-           (id, title_en, title_gu, description_en, description_gu, youtube_url, youtube_id, video_type, category, channel_name, year, published_date, published)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(
-          v.id,
-          v.title.en,
-          v.title.gu,
-          v.description.en,
-          v.description.gu,
-          v.youtubeUrl,
-          v.youtubeId,
-          v.videoType,
-          v.category,
-          v.channelName,
-          v.year,
-          v.publishedDate,
-          v.published ? 1 : 0
-        )
-    );
-  }
-
-  for (const r of INITIAL_SCHOOL_DATA.boardResults) {
-    stmts.push(
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO board_results
-           (id, academic_year, grade, stream, appeared_count, passed_count, pass_percentage, distinction_count, first_class_count, verified, notes_en, notes_gu)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(
-          r.id,
-          r.academicYear,
-          r.grade,
-          r.stream,
-          r.appearedCount,
-          r.passedCount,
-          r.passPercentage,
-          r.distinctionCount,
-          r.firstClassCount,
-          r.verified ? 1 : 0,
-          r.notes.en,
-          r.notes.gu
-        )
-    );
-  }
-
-  for (const f of INITIAL_SCHOOL_DATA.forms) {
-    stmts.push(
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO school_forms
-           (id, title_en, title_gu, description_en, description_gu, category, file_type, file_url, updated_date, published, academic_year)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(
-          f.id,
-          f.title.en,
-          f.title.gu,
-          f.description.en,
-          f.description.gu,
-          f.category,
-          f.fileType,
-          f.fileUrl,
-          f.updatedDate,
-          f.published ? 1 : 0,
-          f.academicYear
-        )
-    );
-  }
-
-  for (const s of INITIAL_SCHOOL_DATA.staff) {
-    stmts.push(
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO staff_profiles
-           (id, name_en, name_gu, designation_en, designation_gu, department_en, department_gu, qualifications_en, qualifications_gu, qualifications_verified, bio_en, bio_gu, email, show_email_publicly, joining_year, approved, avatar_initials)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-        .bind(
-          s.id,
-          s.name.en,
-          s.name.gu,
-          s.designation.en,
-          s.designation.gu,
-          s.department.en,
-          s.department.gu,
-          s.qualifications.en,
-          s.qualifications.gu,
-          s.qualificationsVerified ? 1 : 0,
-          s.bio.en,
-          s.bio.gu,
-          s.email ?? null,
-          s.showEmailPublicly ? 1 : 0,
-          s.joiningYear ?? null,
-          s.approved ? 1 : 0,
-          s.avatarInitials
-        )
-    );
-  }
-
-  stmts.push(
-    db
-      .prepare(
-        `INSERT OR IGNORE INTO audit_logs (id, timestamp, actor_email, actor_role, action, entity_type, summary)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`
-      )
-      .bind(
-        'aud_d1_init',
-        nowIso,
-        'system@pmshrihalol.edu.in',
-        'super_admin',
-        'INITIALIZE',
-        'school_settings',
-        'Auto-initialized Cloudflare D1 schema (12 tables, 12 indexes) and verified PM SHRI Model School, Halol records.'
-      )
+  await writeAuditLog(
+    db,
+    actorEmail,
+    actorRole,
+    'RECONCILE',
+    'seed_data',
+    `Safely reconciled missing seed records (restored ${totalRestored} rows; existing rows preserved; admin_users untouched).`
   );
 
-  await db.batch(stmts);
-  seededThisIsolate = true;
+  return { before, after, restoredCounts };
 }
 
 export async function getSettings(db: D1Database): Promise<SchoolSettings> {

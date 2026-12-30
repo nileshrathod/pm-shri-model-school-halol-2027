@@ -10,6 +10,8 @@ interface EditorialPlateProps {
   subtitle?: string;
   className?: string;
   aspectClass?: string;
+  objectPositionClass?: string;
+  showOverlayCaption?: boolean;
 }
 
 export const EditorialPlate: React.FC<EditorialPlateProps> = ({
@@ -21,19 +23,40 @@ export const EditorialPlate: React.FC<EditorialPlateProps> = ({
   subtitle,
   className = '',
   aspectClass = 'aspect-[16/10]',
+  objectPositionClass = 'object-center',
+  showOverlayCaption = false,
 }) => {
   const [failed, setFailed] = useState(false);
 
   if (imageUrl && imageUrl.trim() && !failed) {
     return (
-      <div className={`relative overflow-hidden bg-sx-surface ${aspectClass} ${className}`}>
+      <div className={`relative overflow-hidden bg-sx-surface border border-sx-line ${aspectClass} ${className}`}>
         <img
           src={imageUrl}
           alt={alt}
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover"
+          className={`w-full h-full object-cover ${objectPositionClass}`}
           onError={() => setFailed(true)}
         />
+        {showOverlayCaption && (title || subtitle || eyebrow) && (
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-5 pt-10 pb-4 text-white">
+            {eyebrow && (
+              <div className="font-mono text-[11px] text-white/85 tracking-wide">
+                {eyebrow}
+              </div>
+            )}
+            {title && (
+              <p className="mt-0.5 font-serif text-lg sm:text-xl font-semibold leading-snug text-white">
+                {title}
+              </p>
+            )}
+            {subtitle && (
+              <p className="mt-0.5 text-xs text-white/85 line-clamp-1">
+                {subtitle}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     );
   }

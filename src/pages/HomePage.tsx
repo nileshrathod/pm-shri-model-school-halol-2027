@@ -132,14 +132,16 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Architectural Campus Plate */}
+            {/* Right Architectural Campus Plate — Real Full Campus Building Photo */}
             <div className="lg:col-span-5 flex">
               <EditorialPlate
+                imageUrl="/assets/school/llLvMgA3LTc.jpg"
                 alt={bi(settings.schoolName)}
                 theme="campus"
                 eyebrow={`GSEB · ${settings.udiseCode} · PIN ${settings.pinCode}`}
                 title={bi(settings.schoolName)}
                 subtitle={bi(settings.address)}
+                showOverlayCaption
                 aspectClass="aspect-[16/11] lg:aspect-auto lg:h-full w-full"
                 className="rounded-lg"
               />
@@ -335,6 +337,7 @@ export const HomePage: React.FC = () => {
                   eyebrow={`${album.year} · ${album.category}`}
                   title={bi(album.title)}
                   aspectClass="aspect-[16/10]"
+                  objectPositionClass="object-top"
                   className="border-0 border-b border-sx-line rounded-none"
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
@@ -371,28 +374,49 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="divide-y divide-sx-line">
-              {visibleVideos.map((vid) => (
-                <div key={vid.id} className="py-3.5 first:pt-0 flex items-start justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="text-xs font-mono text-sx-ink-subtle">
-                      {vid.channelName} · {vid.category} · {vid.year}
+              {visibleVideos.map((vid) => {
+                const thumbSrc =
+                  vid.videoType !== 'channel' && vid.youtubeId
+                    ? `/assets/school/${vid.youtubeId}.jpg`
+                    : '';
+                return (
+                  <div key={vid.id} className="py-3.5 first:pt-0 flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      {thumbSrc && (
+                        <Link
+                          to="/videos"
+                          className="shrink-0 w-24 sm:w-28 aspect-video rounded overflow-hidden border border-sx-line bg-sx-surface relative group"
+                        >
+                          <img
+                            src={thumbSrc}
+                            alt={bi(vid.title)}
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                          />
+                        </Link>
+                      )}
+                      <div className="space-y-1 min-w-0">
+                        <div className="text-xs font-mono text-sx-ink-subtle">
+                          {vid.category} · {formatDisplayDate(vid.publishedDate, lang)}
+                        </div>
+                        <h3 className="font-serif text-base font-semibold text-sx-ink leading-snug">
+                          {bi(vid.title)}
+                        </h3>
+                        <p className="text-sm text-sx-ink-muted line-clamp-2">{bi(vid.description)}</p>
+                      </div>
                     </div>
-                    <h3 className="font-serif text-base font-semibold text-sx-ink">
-                      {bi(vid.title)}
-                    </h3>
-                    <p className="text-sm text-sx-ink-muted line-clamp-2">{bi(vid.description)}</p>
+                    <a
+                      href={vid.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-sx-line bg-sx-surface text-xs font-medium text-sx-ink hover:border-sx-line-strong transition-colors whitespace-nowrap"
+                    >
+                      <Youtube className="w-4 h-4 text-sx-heritage" />
+                      <span>{t('common.openExternal')}</span>
+                    </a>
                   </div>
-                  <a
-                    href={vid.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-sx-line bg-sx-surface text-xs font-medium text-sx-ink hover:border-sx-line-strong transition-colors whitespace-nowrap"
-                  >
-                    <Youtube className="w-4 h-4 text-sx-heritage" />
-                    <span>{t('common.openExternal')}</span>
-                  </a>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-4 text-sm">
@@ -449,7 +473,7 @@ export const HomePage: React.FC = () => {
             <div className="p-6 sm:p-7 rounded-lg bg-sx-surface-elevated border border-sx-line flex-1 flex flex-col justify-between space-y-4">
               <div className="space-y-2">
                 <div className="text-xs font-mono text-sx-heritage tabular-nums">
-                  {approvedStaffCount} {lang === 'gu' ? 'વિભાગો' : 'Academic Wings'}
+                  {approvedStaffCount} {lang === 'gu' ? 'શિક્ષકગણ અને આચાર્યશ્રી' : 'Faculty & Leadership'}
                 </div>
                 <h2 className="font-serif text-xl font-semibold text-sx-ink">
                   {t('home.staffHeading')}

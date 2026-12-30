@@ -159,6 +159,7 @@ export const GalleryPage: React.FC = () => {
                   eyebrow={`${album.year} · ${album.category}`}
                   title={bi(album.title)}
                   aspectClass="aspect-[16/10]"
+                  objectPositionClass="object-top"
                   className="border-0 border-b border-sx-line rounded-none"
                 />
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-2">

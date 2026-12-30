@@ -108,7 +108,17 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* Official Institutional Profile Definition List */}
-        <aside className="lg:col-span-5">
+        <aside className="lg:col-span-5 space-y-6">
+          <div className="rounded-lg overflow-hidden border border-sx-line bg-sx-surface-elevated">
+            <img
+              src="/assets/school/llLvMgA3LTc.jpg"
+              alt={bi(settings.schoolName)}
+              className="w-full aspect-[16/10] object-cover"
+            />
+            <div className="px-4 py-2.5 text-xs text-sx-ink-muted border-t border-sx-line">
+              {bi(settings.schoolName)} · {lang === 'gu' ? 'પ્રતાપપુરા કેમ્પસ, હાલોલ' : 'Pratappura Campus, Halol'}
+            </div>
+          </div>
           <div className="p-6 sm:p-7 rounded-lg bg-sx-surface-elevated border border-sx-line space-y-5">
             <h2 className="font-serif text-xl font-semibold text-sx-ink">
               {t('about.credentialsHeading')}

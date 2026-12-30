@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ExternalLink, Search, Youtube } from 'lucide-react';
+import { ExternalLink, Play, Search, Youtube } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSchoolData } from '../contexts/SchoolDataContext';
 import { PaginationBar } from '../components/PaginationBar';
@@ -14,6 +14,7 @@ export const VideosPage: React.FC = () => {
   const [selectedYear, setSelectedYear] = useState('all');
   const [pageSize, setPageSize] = useState<number | 'all'>(6);
   const [currentPage, setCurrentPage] = useState(1);
+  const [playingIds, setPlayingIds] = useState<Record<string, boolean>>({});
 
   const publishedVideos = useMemo(
     () => data.videos.filter((v) => v.published).sort((a, b) => b.publishedDate.localeCompare(a.publishedDate)),
@@ -152,21 +153,57 @@ export const VideosPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {pagedVideos.map((vid) => {
             const embedUrl = getYouTubeEmbedUrl(vid.youtubeId, vid.videoType);
+            const isPlaying = Boolean(playingIds[vid.id]);
+            const localThumb =
+              vid.videoType !== 'channel' && vid.youtubeId
+                ? `/assets/school/${vid.youtubeId}.jpg`
+                : '';
+
             return (
               <article
                 key={vid.id}
                 className="rounded-lg bg-sx-surface-elevated border border-sx-line overflow-hidden flex flex-col"
               >
                 {embedUrl ? (
-                  <div className="aspect-video w-full bg-black border-b border-sx-line">
-                    <iframe
-                      src={embedUrl}
-                      title={bi(vid.title)}
-                      className="w-full h-full"
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
+                  <div className="aspect-video w-full bg-black border-b border-sx-line relative">
+                    {isPlaying ? (
+                      <iframe
+                        src={`${embedUrl}?autoplay=1&rel=0`}
+                        title={bi(vid.title)}
+                        className="w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setPlayingIds((prev) => ({ ...prev, [vid.id]: true }))}
+                        className="group relative w-full h-full block text-left focus-visible:outline-offset-[-2px]"
+                        aria-label={`Play ${bi(vid.title)}`}
+                      >
+                        <img
+                          src={localThumb || `https://i.ytimg.com/vi/${vid.youtubeId}/hqdefault.jpg`}
+                          alt={bi(vid.title)}
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                          loading="lazy"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            if (!img.dataset.fallback) {
+                              img.dataset.fallback = '1';
+                              img.src = `https://i.ytimg.com/vi/${vid.youtubeId}/hqdefault.jpg`;
+                            }
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+                          <span className="w-14 h-14 rounded-full bg-sx-accent text-sx-accent-contrast shadow-lg flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <Play className="w-6 h-6 fill-current ml-0.5" />
+                          </span>
+                        </div>
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/70 text-[11px] font-mono text-white">
+                          {vid.videoType === 'short' ? 'YouTube Short' : 'YouTube Video'}
+                        </span>
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <div className="aspect-video w-full bg-sx-surface border-b border-sx-line p-6 flex flex-col justify-between">

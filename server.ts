@@ -634,9 +634,80 @@ async function startServer() {
       res.status(403).json({ error: 'Forbidden' });
       return;
     }
+    if (req.params.id === session.sub) {
+      res.status(400).json({ error: 'Cannot remove your own active administrator account.' });
+      return;
+    }
     state.adminUsers = state.adminUsers.filter((u) => u.id !== req.params.id);
     addAudit(session.email, session.role, 'DELETE', 'admin_users', `Removed admin user ${req.params.id}`);
     res.json({ ok: true });
+  });
+
+  adminRouter.get('/audit-counts', (req, res) => {
+    const session = getSession(req);
+    if (!roleAllows(session.role, ['super_admin'])) {
+      res.status(403).json({ error: 'Forbidden' });
+      return;
+    }
+    res.json({
+      counts: {
+        school_settings: 1,
+        events: state.events.length,
+        notices: state.notices.length,
+        albums: state.albums.length,
+        media_assets: state.mediaAssets.length,
+        videos: state.videos.length,
+        board_results: state.boardResults.length,
+        school_forms: state.forms.length,
+        staff_profiles: state.staff.length,
+        contact_submissions: state.inquiries.length,
+        admin_users: state.adminUsers.length,
+        audit_logs: state.auditLogs.length,
+      },
+      expectedSeedCounts: {
+        school_settings: 1,
+        events: INITIAL_SCHOOL_DATA.events.length,
+        notices: INITIAL_SCHOOL_DATA.notices.length,
+        albums: INITIAL_SCHOOL_DATA.albums.length,
+        media_assets: INITIAL_SCHOOL_DATA.mediaAssets.length,
+        videos: INITIAL_SCHOOL_DATA.videos.length,
+        board_results: INITIAL_SCHOOL_DATA.boardResults.length,
+        school_forms: INITIAL_SCHOOL_DATA.forms.length,
+        staff_profiles: INITIAL_SCHOOL_DATA.staff.length,
+      },
+    });
+  });
+
+  adminRouter.post('/reconcile-seed', (req, res) => {
+    const session = getSession(req);
+    if (!roleAllows(session.role, ['super_admin'])) {
+      res.status(403).json({ error: 'Forbidden' });
+      return;
+    }
+    const addMissing = <T extends { id: string }>(target: T[], seed: T[]) => {
+      const existingIds = new Set(target.map((x) => x.id));
+      let added = 0;
+      for (const item of seed) {
+        if (!existingIds.has(item.id)) {
+          target.push(structuredClone(item));
+          added++;
+        }
+      }
+      return added;
+    };
+    const restoredCounts = {
+      school_settings: 0,
+      events: addMissing(state.events, INITIAL_SCHOOL_DATA.events),
+      notices: addMissing(state.notices, INITIAL_SCHOOL_DATA.notices),
+      albums: addMissing(state.albums, INITIAL_SCHOOL_DATA.albums),
+      media_assets: addMissing(state.mediaAssets, INITIAL_SCHOOL_DATA.mediaAssets),
+      videos: addMissing(state.videos, INITIAL_SCHOOL_DATA.videos),
+      board_results: addMissing(state.boardResults, INITIAL_SCHOOL_DATA.boardResults),
+      school_forms: addMissing(state.forms, INITIAL_SCHOOL_DATA.forms),
+      staff_profiles: addMissing(state.staff, INITIAL_SCHOOL_DATA.staff),
+    };
+    addAudit(session.email, session.role, 'RECONCILE', 'seed_data', 'Safely reconciled missing seed records (admin_users untouched).');
+    res.json({ ok: true, restoredCounts });
   });
 
   api.use('/admin', adminRouter);

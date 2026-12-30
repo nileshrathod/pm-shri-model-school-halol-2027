@@ -11,9 +11,12 @@ import {
   type SessionPayload,
 } from '../../cloudflare/auth';
 import {
+  EXPECTED_SEED_COUNTS,
   ensureD1Seeded,
+  getD1TableCounts,
   readAdminExtras,
   readPublicDataset,
+  reconcileD1SeedData,
   saveSettingsPartial,
   writeAuditLog,
 } from '../../cloudflare/d1';
@@ -316,6 +319,28 @@ export const onRequest = async (context: PagesFunctionContext): Promise<Response
           adminUsers: roleAllows(session.role, ['super_admin']) ? extras.adminUsers : [],
           auditLogs: roleAllows(session.role, ['super_admin']) ? extras.auditLogs : [],
         });
+      }
+
+      // Database Audit & Idempotent Seed Reconciliation (super_admin only — never touches admin_users)
+      if (method === 'GET' && resource === 'audit-counts') {
+        if (!roleAllows(session.role, ['super_admin'])) {
+          return jsonResponse({ error: 'Forbidden' }, 403);
+        }
+        const counts = await getD1TableCounts(db);
+        return jsonResponse({
+          counts,
+          expectedSeedCounts: EXPECTED_SEED_COUNTS,
+          adminAuthNote:
+            'Primary Super Admin authenticates via Cloudflare Pages encrypted Secrets; admin_users stores optional additional D1 accounts.',
+        });
+      }
+
+      if (method === 'POST' && resource === 'reconcile-seed') {
+        if (!roleAllows(session.role, ['super_admin'])) {
+          return jsonResponse({ error: 'Forbidden' }, 403);
+        }
+        const result = await reconcileD1SeedData(db, session.email, session.role);
+        return jsonResponse({ ok: true, ...result });
       }
 
       // Settings (partial update protecting Marquee / Popup / Settings independently)
@@ -831,6 +856,9 @@ export const onRequest = async (context: PagesFunctionContext): Promise<Response
           return jsonResponse({ ok: true, id }, 201);
         }
         if (method === 'DELETE' && itemId) {
+          if (itemId === session.sub) {
+            return jsonResponse({ error: 'Cannot remove your own active administrator account.' }, 400);
+          }
           await db.prepare('DELETE FROM admin_users WHERE id = ?').bind(itemId).run();
           await writeAuditLog(db, session.email, session.role, 'DELETE', 'admin_users', `Removed admin user ${itemId}`);
           return jsonResponse({ ok: true });

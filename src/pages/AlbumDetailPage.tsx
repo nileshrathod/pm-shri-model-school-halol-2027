@@ -78,6 +78,7 @@ export const AlbumDetailPage: React.FC = () => {
                   eyebrow={`Fig. ${idx + 1} · ${asset.dateTaken || album.year}`}
                   title={bi(album.title)}
                   aspectClass="aspect-[4/3]"
+                  objectPositionClass="object-top"
                   className="border-0 border-b border-sx-line rounded-none"
                 />
                 <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-sx-canvas/90 border border-sx-line text-[11px] font-medium text-sx-ink opacity-90 group-hover:opacity-100">
