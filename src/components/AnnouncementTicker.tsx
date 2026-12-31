@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSchoolData } from '../contexts/SchoolDataContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTheme } from '../contexts/ThemeContext';
 import { sanitizeHexColor } from '../lib/utils';
 import type { AnnouncementTickerConfig } from '../types/school';
 
@@ -22,6 +23,7 @@ export const AnnouncementTicker: React.FC<AnnouncementTickerProps> = ({
 }) => {
   const { data, loading } = useSchoolData();
   const { bi } = useLanguage();
+  const { theme } = useTheme();
 
   // Never flash a disabled marquee bar before settings finish loading
   if (!previewMode && loading) {
@@ -38,7 +40,8 @@ export const AnnouncementTicker: React.FC<AnnouncementTickerProps> = ({
     return null;
   }
 
-  const bgColor = sanitizeHexColor(config.bgColor, '#18345e');
+  const rawBgColor = sanitizeHexColor(config.bgColor, '#18345e');
+  const bgColor = theme === 'dark' && rawBgColor.toLowerCase() === '#18345e' ? '#141414' : rawBgColor;
   const textColor = sanitizeHexColor(config.textColor, '#faf8f4');
   const fontSizePx = Math.min(24, Math.max(12, Number(config.fontSizePx) || 14));
   const durationSec = SPEED_SECONDS[config.speed] || 36;
@@ -68,7 +71,7 @@ export const AnnouncementTicker: React.FC<AnnouncementTickerProps> = ({
 
   return (
     <div
-      className="sx-marquee-wrapper w-full overflow-x-clip border-b border-black/10 select-none"
+      className="sx-marquee-wrapper w-full overflow-x-clip border-b border-sx-line select-none"
       style={{ backgroundColor: bgColor, color: textColor }}
       role="region"
       aria-label="School announcement ticker"

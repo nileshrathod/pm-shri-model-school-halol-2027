@@ -44,21 +44,22 @@
   --sx-heritage: #9a6b1f;
   --sx-heritage-soft: #f6eedc;
 }
+.dark,
 .dark[data-palette="xavier-navy"] {
-  --sx-canvas: #0f141e;
-  --sx-surface: #171f2e;
-  --sx-surface-elevated: #1e283a;
-  --sx-ink: #f3f1eb;
-  --sx-ink-muted: #b6c0d1;
-  --sx-ink-subtle: #8b97ad;
-  --sx-line: #2a364d;
-  --sx-line-strong: #3d4d6b;
-  --sx-accent: #82aef0;
-  --sx-accent-hover: #a1c3f6;
-  --sx-accent-contrast: #0c1728;
-  --sx-accent-soft: #1b2c47;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
+  --sx-accent: #e5e5e5;
+  --sx-accent-hover: #ffffff;
+  --sx-accent-contrast: #080808;
+  --sx-accent-soft: #1f1f1f;
   --sx-heritage: #e2b866;
-  --sx-heritage-soft: #2e2618;
+  --sx-heritage-soft: #262014;
 }
 
 /* 2. Heritage Maroon & Brass (heritage-maroon) */
@@ -79,20 +80,20 @@
   --sx-heritage-soft: #f5ecdc;
 }
 .dark[data-palette="heritage-maroon"] {
-  --sx-canvas: #161012;
-  --sx-surface: #21171a;
-  --sx-surface-elevated: #2b1e22;
-  --sx-ink: #f6f0ed;
-  --sx-ink-muted: #c9b7bc;
-  --sx-ink-subtle: #9e898f;
-  --sx-line: #3b2a30;
-  --sx-line-strong: #533b43;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b8b3b5;
+  --sx-ink-subtle: #8c8688;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
   --sx-accent: #eb8c9b;
   --sx-accent-hover: #f3a9b5;
-  --sx-accent-contrast: #24090f;
-  --sx-accent-soft: #3a1d24;
+  --sx-accent-contrast: #120608;
+  --sx-accent-soft: #26161a;
   --sx-heritage: #deb76e;
-  --sx-heritage-soft: #312718;
+  --sx-heritage-soft: #262014;
 }
 
 /* 3. Emerald Campus & Ochre (emerald-crest) */
@@ -113,20 +114,20 @@
   --sx-heritage-soft: #f7eddc;
 }
 .dark[data-palette="emerald-crest"] {
-  --sx-canvas: #0e1612;
-  --sx-surface: #15221c;
-  --sx-surface-elevated: #1c2d25;
-  --sx-ink: #eff5f0;
-  --sx-ink-muted: #b2c7bc;
-  --sx-ink-subtle: #839e90;
-  --sx-line: #283e33;
-  --sx-line-strong: #3b594a;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
   --sx-accent: #6cd0a4;
   --sx-accent-hover: #90deb9;
-  --sx-accent-contrast: #072216;
-  --sx-accent-soft: #163326;
+  --sx-accent-contrast: #06140d;
+  --sx-accent-soft: #14241c;
   --sx-heritage: #e2b464;
-  --sx-heritage-soft: #2e2618;
+  --sx-heritage-soft: #262014;
 }
 
 /* 4. Sandstone & Indigo (saffron-sandstone) */
@@ -147,20 +148,20 @@
   --sx-heritage-soft: #f9ebe1;
 }
 .dark[data-palette="saffron-sandstone"] {
-  --sx-canvas: #141311;
-  --sx-surface: #1f1d19;
-  --sx-surface-elevated: #282520;
-  --sx-ink: #f6f2ea;
-  --sx-ink-muted: #c6beb2;
-  --sx-ink-subtle: #999083;
-  --sx-line: #38332c;
-  --sx-line-strong: #4e473d;
-  --sx-accent: #8fa6f5;
-  --sx-accent-hover: #adbff8;
-  --sx-accent-contrast: #101733;
-  --sx-accent-soft: #222b4a;
-  --sx-heritage: #ee975f;
-  --sx-heritage-soft: #352318;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b8b5b0;
+  --sx-ink-subtle: #8c8983;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
+  --sx-accent: #ee975f;
+  --sx-accent-hover: #f5b385;
+  --sx-accent-contrast: #120a05;
+  --sx-accent-soft: #261b14;
+  --sx-heritage: #e5b869;
+  --sx-heritage-soft: #262014;
 }
 
 /* 5. Sapphire Uniform Blue (sapphire-sky) */
@@ -181,20 +182,20 @@
   --sx-heritage-soft: #f6eedc;
 }
 .dark[data-palette="sapphire-sky"] {
-  --sx-canvas: #0d131d;
-  --sx-surface: #151e2d;
-  --sx-surface-elevated: #1c283b;
-  --sx-ink: #f0f4fa;
-  --sx-ink-muted: #b0bfd4;
-  --sx-ink-subtle: #8295b0;
-  --sx-line: #27374f;
-  --sx-line-strong: #394f70;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
   --sx-accent: #74b4ff;
   --sx-accent-hover: #9bc9ff;
-  --sx-accent-contrast: #081c36;
-  --sx-accent-soft: #172e4c;
+  --sx-accent-contrast: #080c12;
+  --sx-accent-soft: #1a212b;
   --sx-heritage: #e2bc6b;
-  --sx-heritage-soft: #2f2617;
+  --sx-heritage-soft: #262014;
 }
 
 /* 6. Botanical Teal & Bronze (teal-botanical) */
@@ -215,20 +216,20 @@
   --sx-heritage-soft: #f5eadc;
 }
 .dark[data-palette="teal-botanical"] {
-  --sx-canvas: #0d1617;
-  --sx-surface: #142224;
-  --sx-surface-elevated: #1b2d30;
-  --sx-ink: #eef5f5;
-  --sx-ink-muted: #afc6c7;
-  --sx-ink-subtle: #809d9f;
-  --sx-line: #263d40;
-  --sx-line-strong: #38585c;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
   --sx-accent: #68cfd8;
   --sx-accent-hover: #8ee0e7;
-  --sx-accent-contrast: #072225;
-  --sx-accent-soft: #153336;
+  --sx-accent-contrast: #061314;
+  --sx-accent-soft: #142224;
   --sx-heritage: #dfa96a;
-  --sx-heritage-soft: #2e2418;
+  --sx-heritage-soft: #261f14;
 }
 
 /* 7. Academic Plum & Gold (plum-academic) */
@@ -249,20 +250,20 @@
   --sx-heritage-soft: #f7eedc;
 }
 .dark[data-palette="plum-academic"] {
-  --sx-canvas: #141018;
-  --sx-surface: #1e1724;
-  --sx-surface-elevated: #281f30;
-  --sx-ink: #f5f0f8;
-  --sx-ink-muted: #c4b6ce;
-  --sx-ink-subtle: #9786a3;
-  --sx-line: #382c42;
-  --sx-line-strong: #503e5e;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
   --sx-accent: #c997eb;
   --sx-accent-hover: #dab5f2;
-  --sx-accent-contrast: #1e0b2b;
-  --sx-accent-soft: #311f3f;
+  --sx-accent-contrast: #120818;
+  --sx-accent-soft: #221929;
   --sx-heritage: #e2b866;
-  --sx-heritage-soft: #2f2617;
+  --sx-heritage-soft: #262014;
 }
 
 /* 8. Modern Charcoal & Cobalt (charcoal-slate) */
@@ -283,20 +284,20 @@
   --sx-heritage-soft: #eaeff5;
 }
 .dark[data-palette="charcoal-slate"] {
-  --sx-canvas: #111317;
-  --sx-surface: #1a1d24;
-  --sx-surface-elevated: #222630;
-  --sx-ink: #f3f4f6;
-  --sx-ink-muted: #b5bcc8;
-  --sx-ink-subtle: #8891a0;
-  --sx-line: #2d323e;
-  --sx-line-strong: #42495a;
-  --sx-accent: #7da5ff;
-  --sx-accent-hover: #a1beff;
-  --sx-accent-contrast: #0b1838;
-  --sx-accent-soft: #1c2947;
-  --sx-heritage: #cbd5e1;
-  --sx-heritage-soft: #252b36;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
+  --sx-accent: #e5e5e5;
+  --sx-accent-hover: #ffffff;
+  --sx-accent-contrast: #080808;
+  --sx-accent-soft: #1f1f1f;
+  --sx-heritage: #d4d4d4;
+  --sx-heritage-soft: #1f1f1f;
 }
 
 /* 9. Courtyard Olive & Rust (olive-courtyard) */
@@ -317,20 +318,20 @@
   --sx-heritage-soft: #f8e9e2;
 }
 .dark[data-palette="olive-courtyard"] {
-  --sx-canvas: #131510;
-  --sx-surface: #1d2017;
-  --sx-surface-elevated: #262a1f;
-  --sx-ink: #f3f2ea;
-  --sx-ink-muted: #bec2b0;
-  --sx-ink-subtle: #929782;
-  --sx-line: #34392b;
-  --sx-line-strong: #4b523e;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
   --sx-accent: #a6c76d;
   --sx-accent-hover: #bdd88d;
-  --sx-accent-contrast: #172009;
-  --sx-accent-soft: #273118;
+  --sx-accent-contrast: #0e1406;
+  --sx-accent-soft: #1e2414;
   --sx-heritage: #e8916b;
-  --sx-heritage-soft: #352119;
+  --sx-heritage-soft: #261a14;
 }
 
 /* 10. Burgundy Rose & Slate (burgundy-rose) */
@@ -351,20 +352,20 @@
   --sx-heritage-soft: #eceff4;
 }
 .dark[data-palette="burgundy-rose"] {
-  --sx-canvas: #161013;
-  --sx-surface: #21181c;
-  --sx-surface-elevated: #2b1f25;
-  --sx-ink: #f7f0f2;
-  --sx-ink-muted: #cab7bf;
-  --sx-ink-subtle: #9f8a93;
-  --sx-line: #3d2b33;
-  --sx-line-strong: #553d48;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
   --sx-accent: #f08db0;
   --sx-accent-hover: #f6acc6;
-  --sx-accent-contrast: #290915;
-  --sx-accent-soft: #3d1d29;
-  --sx-heritage: #c5d1e0;
-  --sx-heritage-soft: #252b34;
+  --sx-accent-contrast: #14050a;
+  --sx-accent-soft: #26161c;
+  --sx-heritage: #d4d4d4;
+  --sx-heritage-soft: #1f1f1f;
 }
 
 /* 11. Ocean Indigo & Copper (ocean-indigo) */
@@ -385,20 +386,20 @@
   --sx-heritage-soft: #f7eae2;
 }
 .dark[data-palette="ocean-indigo"] {
-  --sx-canvas: #0e121c;
-  --sx-surface: #161c2b;
-  --sx-surface-elevated: #1e263a;
-  --sx-ink: #f1f3f9;
-  --sx-ink-muted: #b3bcd2;
-  --sx-ink-subtle: #8591ad;
-  --sx-line: #29344d;
-  --sx-line-strong: #3c4b6e;
-  --sx-accent: #8ca8f7;
-  --sx-accent-hover: #aec3fa;
-  --sx-accent-contrast: #0d1633;
-  --sx-accent-soft: #1d2948;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b5b5b5;
+  --sx-ink-subtle: #8a8a8a;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
+  --sx-accent: #e5e5e5;
+  --sx-accent-hover: #ffffff;
+  --sx-accent-contrast: #080808;
+  --sx-accent-soft: #1f1f1f;
   --sx-heritage: #e99a6d;
-  --sx-heritage-soft: #342218;
+  --sx-heritage-soft: #261b14;
 }
 
 /* 12. Warm Espresso & Amber (warm-espresso) */
@@ -419,20 +420,20 @@
   --sx-heritage-soft: #f8eed9;
 }
 .dark[data-palette="warm-espresso"] {
-  --sx-canvas: #15110e;
-  --sx-surface: #201a15;
-  --sx-surface-elevated: #2a221c;
-  --sx-ink: #f6f1ea;
-  --sx-ink-muted: #c8bdb0;
-  --sx-ink-subtle: #9c8f80;
-  --sx-line: #3a3027;
-  --sx-line-strong: #524437;
+  --sx-canvas: #080808;
+  --sx-surface: #111111;
+  --sx-surface-elevated: #181818;
+  --sx-ink: #f5f5f5;
+  --sx-ink-muted: #b8b3ad;
+  --sx-ink-subtle: #8c867f;
+  --sx-line: #262626;
+  --sx-line-strong: #3a3a3a;
   --sx-accent: #e0a97d;
   --sx-accent-hover: #ecc09e;
-  --sx-accent-contrast: #241307;
-  --sx-accent-soft: #38271b;
+  --sx-accent-contrast: #120904;
+  --sx-accent-soft: #241c15;
   --sx-heritage: #e9ba65;
-  --sx-heritage-soft: #332714;
+  --sx-heritage-soft: #262014;
 }
 
 /* ==========================================================================
